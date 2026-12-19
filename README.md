@@ -17,7 +17,7 @@ Plan interactif des stands du marché Fenou Higbé, édition spéciale Sèmè 20
 
 1. Créer un projet sur [supabase.com](https://supabase.com).
 2. Dans **SQL Editor**, coller le contenu de `supabase/setup.sql`, remplacer `CHANGE-MOI` par le code d'édition choisi, puis exécuter.
-3. Dans **Project Settings → API**, copier l'URL du projet et la clé `anon` (publique) dans `config.js`.
+3. Dans **Project Settings → API**, copier l'URL du projet (sans `/rest/v1/`) et la clé publique (`sb_publishable_…`) dans `config.js`.
 4. Pousser sur `main` : Vercel redéploie le site.
 
 Pour changer le code d'édition, relancer uniquement la dernière instruction de `supabase/setup.sql` avec le nouveau code.
