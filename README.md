@@ -2,7 +2,7 @@
 
 Plan interactif des stands du marché Fenou Higbé, édition spéciale Sèmè 2026.
 
-- **135 stands** : ligne A (A1–A64), ligne B (B1–B56), ligne C (C1–C15)
+- **75 stands** : ligne A (A1–A32), ligne B (B1–B28), ligne C (C1–C15) — un stand par tonnelle
 - Décor : podium, bâche centrale, bâches côté, cocotier, parking, portail, murs
 - Échelle réelle : 1 m = 12,25 unités du plan (les dimensions s'affichent en mètres)
 
