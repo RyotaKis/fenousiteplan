@@ -8,14 +8,23 @@ Plan interactif des stands du marché Fenou Higbé, édition spéciale Sèmè 20
 
 ## Utilisation
 
-Ouvrir `index.html` dans un navigateur (aucune installation, fonctionne hors ligne).
-
 - Glisser un stand pour le déplacer, double-cliquer pour saisir l'exposant
 - Liste des stands, filtres par ligne, onglet « Non placés »
-- **Enregistrer** (Ctrl/⌘ + S) : réécrit le fichier HTML avec le plan à jour
-- **Exporter** : image PNG, liste CSV (Excel), sauvegarde JSON
+- **Enregistrer** (Ctrl/⌘ + S) : enregistre le plan en ligne ; tous les appareils voient la nouvelle version en direct. Un code d'édition est demandé.
+- **Exporter** : image PNG, liste CSV (Excel), sauvegarde JSON, copie hors ligne (HTML)
+
+## Mise en ligne de l'enregistrement (Supabase)
+
+1. Créer un projet sur [supabase.com](https://supabase.com).
+2. Dans **SQL Editor**, coller le contenu de `supabase/setup.sql`, remplacer `CHANGE-MOI` par le code d'édition choisi, puis exécuter.
+3. Dans **Project Settings → API**, copier l'URL du projet et la clé `anon` (publique) dans `config.js`.
+4. Pousser sur `main` : Vercel redéploie le site.
+
+Pour changer le code d'édition, relancer uniquement la dernière instruction de `supabase/setup.sql` avec le nouveau code.
+
+Sans `config.js` rempli, le plan fonctionne hors ligne et « Enregistrer » télécharge le fichier HTML à jour.
 
 ## Technique
 
 Un seul fichier HTML autonome : HTML, CSS et JavaScript sans framework, plan dessiné en SVG, polices intégrées.
-Les données du plan sont incluses dans le fichier ; une copie de secours est gardée dans le navigateur (localStorage).
+Enregistrement en ligne et synchronisation en temps réel avec Supabase (lecture publique, écriture protégée par le code d'édition via la fonction `save_plan`). Une copie de secours est gardée dans le navigateur (localStorage).
